@@ -1,0 +1,48 @@
+[package]
+name = "sqlite_crypto_ext"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "SQLite extension providing cryptographic hashing functions"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/sqlite-crypto-ext"
+keywords = ["sqlite", "cryptography", "extension", "hashing"]
+categories = ["cryptography", "database"]
+
+[lib]
+name = "sqlite_crypto_ext"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Enable for testing with rusqlite
+rusqlite_tests = ["rusqlite"]
+
+[dependencies]
+# SQLite extension framework
+sqlite-loadable = "0.0.6-alpha.6"
+
+# SQLite for tests (bundled version)
+rusqlite = { version = "0.31", features = ["bundled", "functions", "load_extension"], optional = true }
+
+# Cryptographic functions
+bcrypt = "0.15"
+sha2 = "0.10"
+sha3 = "0.10"
+blake2 = "0.10"
+blake3 = "1.5"
+argon2 = "0.5"
+rand = "0.8"
+
+# Encoding
+hex = "0.4"
+base64 = "0.22"
+
+[dev-dependencies]
+# Testing
+tempfile = "3.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
